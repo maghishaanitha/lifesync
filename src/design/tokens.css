@@ -1,0 +1,363 @@
+/* ==========================================================================
+   Nova design tokens
+   The single source of truth for every raw value in the product.
+   Rule: no colour, type size, space step, radius, duration, shadow or
+   z-index literal belongs anywhere outside this file (see README.md).
+   ========================================================================== */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2-variations"),
+    url("/fonts/bricolage-grotesque-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-wght.woff2") format("woff2-variations"),
+    url("/fonts/dm-sans-latin-wght.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Colour: surfaces & ink ---------- */
+  --nv-color-canvas: #f1f3ee;
+  --nv-color-canvas-deep: #e6eae2;
+  --nv-color-surface: #ffffff;
+  --nv-color-surface-soft: #f7f8f4;
+  --nv-color-surface-sunk: #edf0ea;
+  --nv-color-ink: #111b2b;
+  --nv-color-ink-soft: #3d4a5c;
+  --nv-color-ink-muted: #5c6878;
+  --nv-color-ink-inverse: #f7f8f4;
+  --nv-color-line: #dce2da;
+  --nv-color-line-strong: #b7c0b8;
+  --nv-color-control: #7c8896;
+  --nv-color-white: #ffffff;
+
+  /* ---------- Colour: night (hero, dial, dialogs' scrim) ---------- */
+  --nv-color-night: #0f1829;
+  --nv-color-night-raised: #182438;
+  --nv-color-night-bright: #22314b;
+  --nv-color-night-line: #303f59;
+  --nv-color-on-night: #f7f8f4;
+  --nv-color-on-night-muted: #a9b5c9;
+  --nv-color-night-glow: rgba(255, 200, 61, 0.16);
+  --nv-color-night-glow-cool: rgba(94, 192, 245, 0.1);
+  --nv-color-star: rgba(255, 255, 255, 0.34);
+  --nv-color-scrim: rgba(9, 15, 26, 0.64);
+
+  /* ---------- Colour: brand (solar yellow acts; never reports) ---------- */
+  --nv-color-sun: #ffc83d;
+  --nv-color-sun-hover: #ffd45a;
+  --nv-color-sun-pressed: #f2b722;
+  --nv-color-sun-soft: #fff4d4;
+  --nv-color-sun-ink: #1b1a12;
+
+  /* ---------- Colour: wellness domains (tints report, never act) ---------- */
+  --nv-color-water: #1e8bd1;
+  --nv-color-water-deep: #0c5c91;
+  --nv-color-water-tint: #e8f4fc;
+  --nv-color-water-bright: #5ec0f5;
+
+  --nv-color-leaf: #1b9565;
+  --nv-color-leaf-deep: #0d6342;
+  --nv-color-leaf-tint: #e6f5ee;
+  --nv-color-leaf-bright: #4acb92;
+
+  --nv-color-coral: #e3613f;
+  --nv-color-coral-deep: #a53a1f;
+  --nv-color-coral-tint: #fdeee8;
+  --nv-color-coral-bright: #ff8c6e;
+
+  --nv-color-energy: #d47f08;
+  --nv-color-energy-deep: #8e5200;
+  --nv-color-energy-tint: #fef3e2;
+  --nv-color-energy-bright: #ffb658;
+
+  --nv-color-iris: #6259d8;
+  --nv-color-iris-deep: #3d36a3;
+  --nv-color-iris-tint: #efeefc;
+  --nv-color-iris-bright: #a79ffb;
+
+  --nv-color-rose: #ce4a80;
+  --nv-color-rose-deep: #962856;
+  --nv-color-rose-tint: #fcecf2;
+  --nv-color-rose-bright: #ff93ba;
+
+  /* ---------- Colour: feedback & focus ---------- */
+  --nv-color-danger: #b4232a;
+  --nv-color-danger-hover: #9c1b22;
+  --nv-color-danger-deep: #8b1a20;
+  --nv-color-danger-tint: #fdecec;
+  --nv-color-danger-line: #f0b9bc;
+  --nv-color-focus: #2563eb;
+
+  /* ---------- Typography ---------- */
+  --nv-font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --nv-font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --nv-font-weight-regular: 400;
+  --nv-font-weight-medium: 500;
+  --nv-font-weight-semibold: 600;
+  --nv-font-weight-bold: 700;
+
+  --nv-text-2xs: 0.6875rem;
+  --nv-text-xs: 0.75rem;
+  --nv-text-sm: 0.875rem;
+  --nv-text-base: 1rem;
+  --nv-text-md: 1.0625rem;
+  --nv-text-lg: 1.125rem;
+  --nv-text-xl: 1.3125rem;
+  --nv-text-2xl: 1.625rem;
+  --nv-text-3xl: 2.125rem;
+  --nv-text-4xl: 2.75rem;
+  --nv-text-5xl: 3.5rem;
+  --nv-text-hero: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem);
+
+  --nv-leading-2xs: 1rem;
+  --nv-leading-xs: 1.125rem;
+  --nv-leading-sm: 1.35rem;
+  --nv-leading-base: 1.6rem;
+  --nv-leading-md: 1.65rem;
+  --nv-leading-lg: 1.55rem;
+  --nv-leading-xl: 1.65rem;
+  --nv-leading-2xl: 2rem;
+  --nv-leading-3xl: 2.4rem;
+  --nv-leading-4xl: 3rem;
+  --nv-leading-5xl: 3.75rem;
+  --nv-leading-hero: 1.02;
+
+  --nv-tracking-tight: -0.025em;
+  --nv-tracking-tighter: -0.04em;
+  --nv-tracking-wide: 0.08em;
+  --nv-tracking-normal: 0em;
+
+  /* ---------- Space (4px base, 8px rhythm) ---------- */
+  --nv-space-0: 0rem;
+  --nv-space-1: 0.25rem;
+  --nv-space-2: 0.5rem;
+  --nv-space-3: 0.75rem;
+  --nv-space-4: 1rem;
+  --nv-space-5: 1.25rem;
+  --nv-space-6: 1.5rem;
+  --nv-space-7: 2rem;
+  --nv-space-8: 2.5rem;
+  --nv-space-9: 3rem;
+  --nv-space-10: 4rem;
+  --nv-space-11: 5rem;
+  --nv-space-12: 6rem;
+  --nv-spacing-unit: 0.25rem;
+
+  /* ---------- Radii (controls are 8px, panels 24px, tags pills) ---------- */
+  --nv-radius-xs: 4px;
+  --nv-radius-check: 6px;
+  --nv-radius-control: 8px;
+  --nv-radius-brand: 10px;
+  --nv-radius-tile: 12px;
+  --nv-radius-md: 16px;
+  --nv-radius-panel: 24px;
+  --nv-radius-hero: 28px;
+  --nv-radius-pill: 999px;
+
+  /* ---------- Elevation ---------- */
+  --nv-shadow-xs: 0 1px 2px rgba(17, 27, 43, 0.05);
+  --nv-shadow-card: 0 1px 2px rgba(17, 27, 43, 0.04), 0 10px 28px -16px rgba(17, 27, 43, 0.12);
+  --nv-shadow-card-hover: 0 2px 4px rgba(17, 27, 43, 0.05), 0 18px 36px -18px rgba(17, 27, 43, 0.2);
+  --nv-shadow-raised: 0 2px 6px rgba(17, 27, 43, 0.06), 0 20px 44px -20px rgba(17, 27, 43, 0.24);
+  --nv-shadow-dialog: 0 28px 72px -20px rgba(9, 15, 26, 0.45);
+  --nv-shadow-sun: 0 10px 24px -12px rgba(242, 183, 34, 0.7);
+  --nv-shadow-sun-hover: 0 14px 30px -12px rgba(242, 183, 34, 0.82);
+  --nv-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --nv-shadow-focus: 0 0 0 4px rgba(37, 99, 235, 0.16);
+  --nv-shadow-danger-focus: 0 0 0 4px rgba(180, 35, 42, 0.15);
+  --nv-shadow-sun-glow: 0 0 40px rgba(255, 200, 61, 0.32);
+
+  /* ---------- Motion ---------- */
+  --nv-duration-instant: 90ms;
+  --nv-duration-fast: 150ms;
+  --nv-duration-base: 220ms;
+  --nv-duration-slow: 360ms;
+  --nv-duration-enter: 520ms;
+  --nv-duration-arc: 900ms;
+  --nv-duration-breath: 1000ms;
+  --nv-duration-toast: 3200ms;
+  --nv-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --nv-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --nv-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --nv-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Z-index ---------- */
+  --nv-z-base: 0;
+  --nv-z-raised: 10;
+  --nv-z-sticky: 30;
+  --nv-z-nav: 40;
+  --nv-z-toast: 60;
+  --nv-z-dialog: 70;
+
+  /* ---------- Controls & icons ---------- */
+  --nv-control-h-sm: 36px;
+  --nv-control-h: 44px;
+  --nv-control-h-lg: 52px;
+  --nv-icon-sm: 16px;
+  --nv-icon: 20px;
+  --nv-icon-lg: 24px;
+  --nv-icon-xl: 28px;
+  --nv-icon-stroke: 1.8;
+  --nv-border-width: 1px;
+  --nv-border-width-strong: 2px;
+  --nv-focus-width: 3px;
+  --nv-focus-offset: 2px;
+  --nv-check-size: 22px;
+  --nv-stepper-width: 58px;
+  --nv-reading-input-w: 8.5rem;
+  --nv-press-shift: 1px;
+  --nv-brand-mark: 38px;
+  --nv-brand-star: 22px;
+  --nv-nav-icon: 18px;
+  --nv-orb-letter: 0.78rem;
+  --nv-orb-letter-spacing: 0.12em;
+
+  /* ---------- Layout ---------- */
+  --nv-content-max: 1320px;
+  --nv-header-h: 72px;
+  --nv-bottom-nav-h: 68px;
+  --nv-dialog-sm: 26rem;
+  --nv-dialog-md: 32rem;
+  --nv-dialog-lg: 38rem;
+  --nv-dial-size: 304px;
+  --nv-breath-size: 184px;
+  --nv-measure: 44rem;
+  --nv-safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* ---------- Domain helpers ---------- */
+  --nv-gradient-sun: linear-gradient(135deg, #ffd968 0%, #ffc83d 45%, #ffb024 100%);
+  --nv-gradient-night: linear-gradient(160deg, #17243b 0%, #0f1829 62%);
+}
+
+/* ==========================================================================
+   Tailwind v4 theme bridge: utilities resolve to the tokens above.
+   ========================================================================== */
+@theme inline {
+  --spacing: var(--nv-spacing-unit);
+
+  --color-canvas: var(--nv-color-canvas);
+  --color-canvas-deep: var(--nv-color-canvas-deep);
+  --color-surface: var(--nv-color-surface);
+  --color-surface-soft: var(--nv-color-surface-soft);
+  --color-surface-sunk: var(--nv-color-surface-sunk);
+  --color-ink: var(--nv-color-ink);
+  --color-ink-soft: var(--nv-color-ink-soft);
+  --color-ink-muted: var(--nv-color-ink-muted);
+  --color-ink-inverse: var(--nv-color-ink-inverse);
+  --color-line: var(--nv-color-line);
+  --color-line-strong: var(--nv-color-line-strong);
+  --color-control: var(--nv-color-control);
+  --color-white: var(--nv-color-white);
+
+  --color-night: var(--nv-color-night);
+  --color-night-raised: var(--nv-color-night-raised);
+  --color-night-bright: var(--nv-color-night-bright);
+  --color-night-line: var(--nv-color-night-line);
+  --color-on-night: var(--nv-color-on-night);
+  --color-on-night-muted: var(--nv-color-on-night-muted);
+
+  --color-sun: var(--nv-color-sun);
+  --color-sun-hover: var(--nv-color-sun-hover);
+  --color-sun-pressed: var(--nv-color-sun-pressed);
+  --color-sun-soft: var(--nv-color-sun-soft);
+  --color-sun-ink: var(--nv-color-sun-ink);
+
+  --color-water: var(--nv-color-water);
+  --color-water-deep: var(--nv-color-water-deep);
+  --color-water-tint: var(--nv-color-water-tint);
+  --color-water-bright: var(--nv-color-water-bright);
+  --color-leaf: var(--nv-color-leaf);
+  --color-leaf-deep: var(--nv-color-leaf-deep);
+  --color-leaf-tint: var(--nv-color-leaf-tint);
+  --color-leaf-bright: var(--nv-color-leaf-bright);
+  --color-coral: var(--nv-color-coral);
+  --color-coral-deep: var(--nv-color-coral-deep);
+  --color-coral-tint: var(--nv-color-coral-tint);
+  --color-coral-bright: var(--nv-color-coral-bright);
+  --color-energy: var(--nv-color-energy);
+  --color-energy-deep: var(--nv-color-energy-deep);
+  --color-energy-tint: var(--nv-color-energy-tint);
+  --color-energy-bright: var(--nv-color-energy-bright);
+  --color-iris: var(--nv-color-iris);
+  --color-iris-deep: var(--nv-color-iris-deep);
+  --color-iris-tint: var(--nv-color-iris-tint);
+  --color-iris-bright: var(--nv-color-iris-bright);
+  --color-rose: var(--nv-color-rose);
+  --color-rose-deep: var(--nv-color-rose-deep);
+  --color-rose-tint: var(--nv-color-rose-tint);
+  --color-rose-bright: var(--nv-color-rose-bright);
+
+  --color-danger: var(--nv-color-danger);
+  --color-danger-hover: var(--nv-color-danger-hover);
+  --color-danger-deep: var(--nv-color-danger-deep);
+  --color-danger-tint: var(--nv-color-danger-tint);
+  --color-danger-line: var(--nv-color-danger-line);
+  --color-focus: var(--nv-color-focus);
+
+  --font-display: var(--nv-font-display);
+  --font-body: var(--nv-font-body);
+
+  --text-2xs: var(--nv-text-2xs);
+  --text-2xs--line-height: var(--nv-leading-2xs);
+  --text-xs: var(--nv-text-xs);
+  --text-xs--line-height: var(--nv-leading-xs);
+  --text-sm: var(--nv-text-sm);
+  --text-sm--line-height: var(--nv-leading-sm);
+  --text-base: var(--nv-text-base);
+  --text-base--line-height: var(--nv-leading-base);
+  --text-md: var(--nv-text-md);
+  --text-md--line-height: var(--nv-leading-md);
+  --text-lg: var(--nv-text-lg);
+  --text-lg--line-height: var(--nv-leading-lg);
+  --text-xl: var(--nv-text-xl);
+  --text-xl--line-height: var(--nv-leading-xl);
+  --text-2xl: var(--nv-text-2xl);
+  --text-2xl--line-height: var(--nv-leading-2xl);
+  --text-3xl: var(--nv-text-3xl);
+  --text-3xl--line-height: var(--nv-leading-3xl);
+  --text-4xl: var(--nv-text-4xl);
+  --text-4xl--line-height: var(--nv-leading-4xl);
+  --text-5xl: var(--nv-text-5xl);
+  --text-5xl--line-height: var(--nv-leading-5xl);
+  --text-hero: var(--nv-text-hero);
+  --text-hero--line-height: var(--nv-leading-hero);
+  --text-hero--letter-spacing: var(--nv-tracking-tighter);
+
+  --radius-xs: var(--nv-radius-xs);
+  --radius-check: var(--nv-radius-check);
+  --radius-control: var(--nv-radius-control);
+  --radius-brand: var(--nv-radius-brand);
+  --radius-tile: var(--nv-radius-tile);
+  --radius-md: var(--nv-radius-md);
+  --radius-panel: var(--nv-radius-panel);
+  --radius-hero: var(--nv-radius-hero);
+  --radius-pill: var(--nv-radius-pill);
+
+  --shadow-xs: var(--nv-shadow-xs);
+  --shadow-card: var(--nv-shadow-card);
+  --shadow-raised: var(--nv-shadow-raised);
+  --shadow-dialog: var(--nv-shadow-dialog);
+  --shadow-sun: var(--nv-shadow-sun);
+
+  --ease-out: var(--nv-ease-out);
+  --ease-in-out: var(--nv-ease-in-out);
+  --ease-spring: var(--nv-ease-spring);
+
+  --z-base: var(--nv-z-base);
+  --z-raised: var(--nv-z-raised);
+  --z-sticky: var(--nv-z-sticky);
+  --z-nav: var(--nv-z-nav);
+  --z-toast: var(--nv-z-toast);
+  --z-dialog: var(--nv-z-dialog);
+}

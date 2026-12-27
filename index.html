@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f1f3ee" />
+    <meta
+      name="description"
+      content="Nova is a calm personal life planner. Track water, reading, workouts, energy, focus and mood, plan your week, breathe, and collect ideas. Your data stays in this browser."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/dm-sans-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Nova – Personal Life Planner</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('fonts-pending');
+        function reveal() {
+          root.classList.remove('fonts-pending');
+          root.classList.add('fonts-ready');
+        }
+        // Safety net: if the module bundle is slow or fails, never leave
+        // headings hidden. main.jsx reveals as soon as the fonts are ready.
+        window.setTimeout(reveal, 2500);
+        window.__novaRevealFonts = reveal;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: sans-serif; text-align: center">
+        Nova needs JavaScript enabled to plan your day. Please turn it on and reload.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
